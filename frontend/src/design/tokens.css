@@ -1,0 +1,84 @@
+/* Roman Urdu Compiler — design tokens.
+   Extracted verbatim from the Alpha Urdu Compiler design system so the
+   frontend keeps the same visual identity (colors, type scale, spacing,
+   radii, elevation and motion). */
+
+:root {
+  /* ---- Brand & surfaces ---- */
+  --primary: #4f46e5;
+  --on-primary: #ffffff;
+  --primary-hover: #4338ca;
+  --secondary: #3b82f6;
+  --on-secondary: #001a42;
+  --accent: #e0e7ff;
+  --on-accent: #312e81;
+
+  --surface: #f8fafc;
+  --on-surface: #172033;
+  --surface-card: #ffffff;
+  --surface-subtle: #f1f5f9;
+  --surface-muted: #eff1f3;
+  --on-surface-muted: #64748b;
+
+  /* ---- Borders ---- */
+  --border-default: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  /* ---- Semantic ---- */
+  --success: #16a34a;
+  --on-success: #052e16;
+  --success-text: #15803d;
+  --success-container: #dcfce7;
+  --on-success-container: #14532d;
+
+  --error: #ef4444;
+  --on-error: #3c0909;
+  --error-text: #dc2626;
+  --error-container: #fee2e2;
+  --on-error-container: #7f1d1d;
+
+  --warning-container: #fef3c7;
+  --on-warning-container: #78350f;
+
+  /* ---- Syntax highlighting ---- */
+  --syntax-keyword: #4f46e5;
+  --syntax-type: #0369a1;
+  --syntax-builtin: #7c3aed;
+  --syntax-string: #15803d;
+  --syntax-number: #b45309;
+  --syntax-comment: #64748b;
+
+  /* ---- Radii ---- */
+  --radius-sm: 6px;
+  --radius: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  /* ---- Spacing (4/8px grid) ---- */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 24px;
+  --space-2xl: 32px;
+  --space-3xl: 48px;
+  --space-section: 64px;
+
+  /* ---- Typography ---- */
+  --font-display: 'Mulish', system-ui, sans-serif;
+  --font-body: 'Instrument Sans', system-ui, sans-serif;
+  --font-code: 'Spline Sans Mono', ui-monospace, Consolas, monospace;
+
+  /* ---- Elevation ---- */
+  --shadow-sm: 0 1px 2px rgba(23, 32, 51, 0.04);
+
+  /* ---- Motion ---- */
+  --motion-state: 120ms ease-out;
+  --motion-enter: 200ms cubic-bezier(0.2, 0, 0, 1);
+
+  /* ---- Layout ---- */
+  --sidebar-width: 240px;
+  --topbar-height: 64px;
+  --content-max: 1152px;
+}

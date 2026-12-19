@@ -1,6 +1,6 @@
 import { Badge } from '../components/Badge'
+import { CodeEditor } from '../components/CodeEditor'
 import { CompilationResults } from '../components/CompilationResults'
-import { countLines } from '../design/history'
 import type { CompileResponse } from '../design/types'
 import './screens.css'
 
@@ -65,8 +65,6 @@ export function WorkspaceScreen({
   onSave,
   onClear,
 }: WorkspaceScreenProps) {
-  const lineCount = Math.max(countLines(source), 1)
-
   return (
     <>
       <section className="workspace-toolbar">
@@ -121,34 +119,13 @@ export function WorkspaceScreen({
         </div>
       ) : null}
 
-      <section className="editor-card" aria-label="Roman Urdu code editor">
-        <div className="editor-head">
-          <div className="editor-meta">
-            <span className="text-label-sm text-muted">Roman Urdu source</span>
-            <span className="text-code-sm text-muted tabular">
-              UTF-8 · {lineCount} line{lineCount === 1 ? '' : 's'}
-            </span>
-          </div>
-          <span className="text-label-sm text-syntax-keyword">
-            Keywords: shuru, adad, jumla, dohrao, agar, warna_agar, warna, dikhao, khatam
-          </span>
-        </div>
-        <div className="editor-surface">
-          <div className="editor-gutter" aria-hidden="true">
-            {Array.from({ length: lineCount }, (_unused, index) => (
-              <div key={index}>{index + 1}</div>
-            ))}
-          </div>
-          <textarea
-            id="source-editor"
-            className="editor-textarea"
-            aria-label="Roman Urdu source code"
-            spellCheck={false}
-            value={source}
-            onChange={(event) => onSourceChange(event.target.value)}
-          />
-        </div>
-      </section>
+      <CodeEditor
+        id="source-editor"
+        value={source}
+        onChange={onSourceChange}
+        title="Roman Urdu source"
+        hint="Keywords: shuru, adad, jumla, dohrao, agar, warna_agar, warna, dikhao, khatam"
+      />
 
       <CompilationResults
         result={result}

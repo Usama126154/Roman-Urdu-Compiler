@@ -1,34 +1,35 @@
 /* Roman Urdu Compiler — design tokens.
-   Extracted verbatim from the Alpha Urdu Compiler design system so the
-   frontend keeps the same visual identity (colors, type scale, spacing,
-   radii, elevation and motion). */
+   The approved Teal + Off-white palette. Every color in the app is defined
+   here and referenced through `var(--token)` elsewhere, so this file is the
+   single source of truth for the visual identity. */
 
 :root {
   /* ---- Brand & surfaces ---- */
-  --primary: #4f46e5;
+  --primary: #0f766e;
   --on-primary: #ffffff;
-  --primary-hover: #4338ca;
+  --primary-hover: #0b5f58;
   --secondary: #3b82f6;
   --on-secondary: #001a42;
-  --accent: #e0e7ff;
-  --on-accent: #312e81;
+  --accent: #dce8e6;
+  --on-accent: #0f3d38;
+  --accent-soft: #eef6f5;
 
-  --surface: #f8fafc;
-  --on-surface: #172033;
+  --surface: #f8faf9;
+  --on-surface: #172b2a;
   --surface-card: #ffffff;
-  --surface-subtle: #f1f5f9;
+  --surface-subtle: #f0f5f4;
   --surface-muted: #eff1f3;
-  --on-surface-muted: #64748b;
+  --on-surface-muted: #5f7472;
 
   /* ---- Borders ---- */
-  --border-default: #e2e8f0;
-  --border-strong: #cbd5e1;
+  --border-default: #dce8e6;
+  --border-strong: #c3d6d3;
 
   /* ---- Semantic ---- */
   --success: #16a34a;
   --on-success: #052e16;
   --success-text: #15803d;
-  --success-container: #dcfce7;
+  --success-container: #e6f4ec;
   --on-success-container: #14532d;
 
   --error: #ef4444;
@@ -40,13 +41,41 @@
   --warning-container: #fef3c7;
   --on-warning-container: #78350f;
 
-  /* ---- Syntax highlighting ---- */
-  --syntax-keyword: #4f46e5;
+  /* ---- Syntax highlighting (light surfaces: badges, docs, previews) ---- */
+  --syntax-keyword: #0f766e;
   --syntax-type: #0369a1;
   --syntax-builtin: #7c3aed;
   --syntax-string: #15803d;
   --syntax-number: #b45309;
   --syntax-comment: #64748b;
+
+  /* ---- Sidebar (teal) ---- */
+  --sidebar-bg: #0f766e;
+  --sidebar-bg-2: #0b5f58;
+  --sidebar-on: #ffffff;
+  --sidebar-muted: #cfe3e0;
+  --sidebar-active: rgba(255, 255, 255, 0.16);
+  --sidebar-hover: rgba(255, 255, 255, 0.1);
+  --sidebar-border: rgba(255, 255, 255, 0.14);
+
+  /* ---- Dark code editor ---- */
+  --editor-bg: #17232c;
+  --editor-gutter-bg: #1e2b35;
+  --editor-border: #2a3a45;
+  --editor-text: #dbe4ea;
+  --editor-muted: #7d8f9c;
+  --editor-status-bg: #1b2831;
+  --code-keyword: #2dd4bf;
+  --code-type: #5eead4;
+  --code-string: #fbbf24;
+  --code-number: #c084fc;
+  --code-fn: #7dd3fc;
+  --code-punct: #94a3b8;
+  --code-ident: #dbe4ea;
+
+  /* ---- Hero banner ---- */
+  --hero-grad-1: #eef6f5;
+  --hero-grad-2: #dce8e6;
 
   /* ---- Radii ---- */
   --radius-sm: 6px;
@@ -71,7 +100,7 @@
   --font-code: 'Spline Sans Mono', ui-monospace, Consolas, monospace;
 
   /* ---- Elevation ---- */
-  --shadow-sm: 0 1px 2px rgba(23, 32, 51, 0.04);
+  --shadow-sm: 0 1px 2px rgba(23, 43, 42, 0.04);
 
   /* ---- Motion ---- */
   --motion-state: 120ms ease-out;
@@ -81,4 +110,40 @@
   --sidebar-width: 240px;
   --topbar-height: 64px;
   --content-max: 1152px;
+}
+
+/* Optional dark theme toggled from the dashboard header. Only the light
+   content surfaces are inverted; the teal sidebar and dark editor keep their
+   own palettes, so nothing else has to change. */
+:root[data-theme='dark'] {
+  --surface: #0f1c1f;
+  --surface-card: #16262a;
+  --surface-subtle: #1b2d31;
+  --surface-muted: #1b2d31;
+  --on-surface: #e6efee;
+  --on-surface-muted: #9db3b1;
+  --border-default: #26403f;
+  --border-strong: #35573f;
+  --accent: #1e3a38;
+  --on-accent: #cfe3e0;
+  --accent-soft: #17292c;
+
+  --success-container: #12301f;
+  --on-success-container: #a7e0bd;
+  --error-container: #3a1c1c;
+  --on-error-container: #f5b5b5;
+  --warning-container: #3a2f12;
+  --on-warning-container: #f2d999;
+
+  --syntax-keyword: #2dd4bf;
+  --syntax-type: #7dd3fc;
+  --syntax-builtin: #c4b5fd;
+  --syntax-string: #86efac;
+  --syntax-number: #fbbf24;
+  --syntax-comment: #94a3b8;
+
+  --hero-grad-1: #14292b;
+  --hero-grad-2: #1b3a37;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
 }

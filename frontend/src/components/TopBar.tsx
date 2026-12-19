@@ -1,54 +1,61 @@
-import type { Route } from '../design/types'
+import { useEffect, useState } from 'react'
 
-interface TopBarProps {
-  active: Route
-  userName: string
+const THEME_KEY = 'roman-urdu-compiler:theme'
+
+type Theme = 'light' | 'dark'
+
+function readTheme(): Theme {
+  try {
+    return window.localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light'
+  } catch {
+    return 'light'
+  }
 }
 
-const NAV: { route: Route; label: string; match: Route[] }[] = [
-  { route: 'dashboard', label: 'Dashboard', match: ['dashboard', 'workspace', 'results', 'history'] },
-  { route: 'docs', label: 'Documentation', match: ['docs'] },
-  { route: 'docs', label: 'Help', match: [] },
-]
+/** The greeting header shown above every signed-in screen. */
+export function TopBar() {
+  const [theme, setTheme] = useState<Theme>(readTheme)
 
-function initials(name: string): string {
-  const parts = name.trim().split(/\s+/).filter(Boolean)
-  if (parts.length === 0) return 'RU'
-  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase()
-  return (parts[0][0] + parts[1][0]).toUpperCase()
-}
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+    try {
+      window.localStorage.setItem(THEME_KEY, theme)
+    } catch {
+      /* Storage may be unavailable; the choice simply does not persist. */
+    }
+  }, [theme])
 
-/** The application top bar: brand, primary navigation and the user chip. */
-export function TopBar({ active, userName }: TopBarProps) {
+  const next: Theme = theme === 'dark' ? 'light' : 'dark'
+
   return (
     <header className="topbar">
-      <div className="topbar-left">
-        <a className="brand" href="#/dashboard">
-          <span className="brand-mark" aria-hidden="true">
-            <span className="material-symbols-outlined">terminal</span>
-          </span>
-          <span className="brand-name">Roman Urdu Compiler</span>
-        </a>
-        <nav className="topbar-nav" aria-label="Top navigation">
-          {NAV.map((item, index) => (
-            <a
-              key={`${item.label}-${index}`}
-              href={`#/${item.route}`}
-              className={item.match.includes(active) ? 'active' : undefined}
-            >
-              {item.label}
-            </a>
-          ))}
-        </nav>
+      <div className="greeting">
+        <span className="greeting-emoji" aria-hidden="true">
+          👋
+        </span>
+        <span className="greeting-text">
+          <span className="greeting-title">Assalam o Alaikum!</span>
+          <span className="greeting-sub">Roman Urdu Compiler mein aap ka khush aamdeed hai.</span>
+        </span>
       </div>
 
-      <div className="row">
-        <div className="user-chip">
-          <span className="avatar" aria-hidden="true">
-            {initials(userName)}
+      <div className="topbar-right">
+        <span className="status-pill">
+          <span className="dot dot-success" aria-hidden="true" />
+          Online
+        </span>
+        <span className="divider-v" aria-hidden="true" />
+        <button
+          type="button"
+          className="icon-btn"
+          onClick={() => setTheme(next)}
+          aria-label={`Switch to ${next} theme`}
+          title={`Switch to ${next} theme`}
+        >
+          <span className="material-symbols-outlined" aria-hidden="true">
+            {theme === 'dark' ? 'light_mode' : 'dark_mode'}
           </span>
-          <span className="text-label-md">{userName}</span>
-        </div>
+        </button>
       </div>
     </header>
   )

@@ -20,7 +20,7 @@ import { SignupScreen } from './screens/SignupScreen'
 import { WorkspaceScreen } from './screens/WorkspaceScreen'
 import './App.css'
 
-const USER_NAME = 'Zainab Tariq'
+const USER_NAME = 'Usama Burki'
 
 /* Example programs taken from `docs/grammar.md` and verified against the
    compiler pipeline so that each one compiles cleanly. */
@@ -256,12 +256,18 @@ function App() {
     case 'dashboard':
       screen = (
         <DashboardScreen
-          userName={USER_NAME}
-          programs={programs}
-          examples={EXAMPLES}
-          onNewProgram={startNewProgram}
-          onOpenProgram={openProgram}
-          onLoadExample={loadExample}
+          source={source}
+          onSourceChange={setSource}
+          stdin={stdin}
+          onStdinChange={setStdin}
+          result={result}
+          busy={busy}
+          apiError={apiError}
+          durationMs={durationMs}
+          onCompile={() => void runCompile(false)}
+          onRun={() => void runCompile(true)}
+          onSave={saveCurrentProgram}
+          onClear={clearSource}
         />
       )
       break
@@ -318,10 +324,11 @@ function App() {
 
   return (
     <div className="app">
-      <TopBar active={route} userName={USER_NAME} />
+      <TopBar />
       <div className="shell">
         <Sidebar
           active={route}
+          userName={USER_NAME}
           recent={programs}
           examples={EXAMPLES}
           onNewProgram={startNewProgram}

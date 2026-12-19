@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" fill="none" aria-hidden="true">
+  <style>
+    .edge { stroke-dasharray: 4 8; animation: flow 3.6s linear infinite; }
+    .edge.slow { animation-duration: 4.8s; }
+    .code { stroke-dasharray: 10 14; animation: flow 5.2s linear infinite; }
+    .code.slow { animation-duration: 6.6s; }
+    .node { transform-box: fill-box; transform-origin: center; animation: nodePulse 3s ease-in-out infinite; }
+    .node.n2 { animation-delay: 0.35s; }
+    .node.n3 { animation-delay: 0.7s; }
+    .node.n4 { animation-delay: 1.05s; }
+    .node.n5 { animation-delay: 1.4s; }
+    .node.n6 { animation-delay: 1.75s; }
+    .node.n7 { animation-delay: 2.1s; }
+    .spark { animation: float 5.5s ease-in-out infinite; }
+    .spark.s2 { animation-delay: 1.2s; animation-duration: 6.5s; }
+    .spark.s3 { animation-delay: 2.1s; animation-duration: 7.6s; }
+    .halo { animation: halo 4.5s ease-in-out infinite; }
+    @keyframes flow { to { stroke-dashoffset: -48; } }
+    @keyframes nodePulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+    @keyframes halo { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.7; } }
+    @media (prefers-reduced-motion: reduce) {
+      .edge,
+      .code,
+      .node,
+      .spark,
+      .halo {
+        animation: none;
+      }
+    }
+  </style>
+
+  <defs>
+    <radialGradient id="ruc-halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#5eead4" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#5eead4" stop-opacity="0" />
+    </radialGradient>
+    <filter id="ruc-glow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="2.4" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Ambient teal glow behind the graph -->
+  <ellipse class="halo" cx="112" cy="74" rx="88" ry="58" fill="url(#ruc-halo)" />
+
+  <!-- Flowing code lines (data flow) -->
+  <g stroke="#ffffff" stroke-opacity="0.34" stroke-width="2.4" stroke-linecap="round">
+    <path class="code" d="M26 30h40" />
+    <path class="code slow" d="M174 42h40" />
+    <path class="code slow" d="M22 128h44" />
+    <path class="code" d="M176 118h42" />
+  </g>
+
+  <!-- Connected nodes / parse graph edges -->
+  <g stroke="#5eead4" stroke-opacity="0.7" stroke-width="1.6" stroke-linecap="round">
+    <line class="edge" x1="112" y1="30" x2="72" y2="66" />
+    <line class="edge slow" x1="112" y1="30" x2="152" y2="66" />
+    <line class="edge slow" x1="72" y1="66" x2="40" y2="108" />
+    <line class="edge" x1="72" y1="66" x2="86" y2="108" />
+    <line class="edge" x1="152" y1="66" x2="138" y2="108" />
+    <line class="edge slow" x1="152" y1="66" x2="188" y2="108" />
+  </g>
+
+  <!-- Nodes -->
+  <g fill="#ffffff" filter="url(#ruc-glow)">
+    <circle class="node" cx="112" cy="30" r="4.2" />
+    <circle class="node n2" cx="72" cy="66" r="3.6" />
+    <circle class="node n3" cx="152" cy="66" r="3.6" />
+    <circle class="node n4" cx="40" cy="108" r="3" />
+    <circle class="node n5" cx="86" cy="108" r="3" />
+    <circle class="node n6" cx="138" cy="108" r="3" />
+    <circle class="node n7" cx="188" cy="108" r="3" />
+  </g>
+
+  <!-- Glowing teal particles -->
+  <g fill="#5eead4" filter="url(#ruc-glow)">
+    <circle class="spark" cx="34" cy="52" r="2.2" />
+    <circle class="spark s2" cx="206" cy="72" r="2" />
+    <circle class="spark s3" cx="120" cy="150" r="2.4" />
+    <circle class="spark s2" cx="196" cy="140" r="1.8" />
+    <circle class="spark s3" cx="44" cy="146" r="1.8" />
+  </g>
+</svg>

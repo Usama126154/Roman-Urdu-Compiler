@@ -52,7 +52,7 @@ export function SignupScreen() {
             icon="person"
             value={name}
             onChange={setName}
-            placeholder="Zainab Tariq"
+            placeholder="Usama Burki"
             autoComplete="name"
             required
           />
